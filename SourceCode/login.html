@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+                /* Admin Login Button Styles */
+        .admin-login-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+        }
+
+        .admin-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+            background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+        }
+
+        .admin-login-btn::before {
+            content: '🔐';
+            font-size: 16px;
+        }
+
+        /* Make it responsive */
+        @media (max-width: 768px) {
+            .admin-login-btn {
+                top: 10px;
+                right: 10px;
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+    </style>      
+</head>
+<body>
+    <a href="allstud.php" class="admin-login-btn">Admin Login</a>
+    <div class="container">
+        <div class="registration-box">
+            <div class="header">
+                <h1>Student Login</h1>
+                <p>Access your account</p>
+            </div>
+            
+            <form action="login.php" method="POST">
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp Number <span class="required">*</span></label>
+                    <input type="text" id="whatsapp" name="whatsapp" placeholder="0771234567" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+
+            <div class="footer-text">
+                <p>Don't have an account? <a href="index.html">Register here</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

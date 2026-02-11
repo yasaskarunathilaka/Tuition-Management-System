@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - SMARTIT</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Admin Login Button Styles */
+        .admin-login-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+        }
+
+        .admin-login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+            background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+        }
+
+        .admin-login-btn::before {
+            content: '🔐';
+            font-size: 16px;
+        }
+
+        /* Make it responsive */
+        @media (max-width: 768px) {
+            .admin-login-btn {
+                top: 10px;
+                right: 10px;
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="allstud.php" class="admin-login-btn">Admin Login</a>
+    <div class="container">
+        <div class="registration-box">
+            <div class="header">
+                <h1>Student Registration</h1>
+                <p>SMARTIT</p>
+            </div>
+            
+            <form id="registrationForm" action="register.php" method="POST">
+                <div class="form-group">
+                    <label for="name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nic">NIC Number <span class="required">*</span></label>
+                    <input type="text" id="nic" name="nic" placeholder="Enter your NIC number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp Number <span class="required">*</span></label>
+                    <input type="tel" id="whatsapp" name="whatsapp" placeholder="+94 xx xxx xxxx" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="class_year">Class Year <span class="required">*</span></label>
+                    <select id="class_year" name="year" required>
+                        <option value="">Select Year</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address <span class="required">*</span></label>
+                    <textarea id="address" name="address" rows="4" placeholder="Enter your complete address" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" placeholder="password" required>
+                </div>
+
+
+                <button type="submit" class="submit-btn">Register Now</button>
+            </form>
+
+            <div class="footer-text">
+                <p>Already registered? <a href="login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
